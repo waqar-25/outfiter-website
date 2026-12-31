@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Outfitters — Timeless Style, Crafted in 3D | Men Sale Up to 50% Off</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Outfitters home">
+    <span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="name">Outfitters</span>
+  </a>
+  <div class="nav-links">
+    <a href="#shop">Men Sale</a>
+    <a href="#builder">Outfit Builder</a>
+    <a href="#size">Size Finder</a>
+  </div>
+  <a class="nav-cta btn btn-red" href="#shop"><span>Shop the Collection</span></a>
+  <div class="nav-search" id="navSearch">
+    <button class="nav-search-btn" id="navSearchBtn" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navSearchInput">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
+    <span class="nav-search-dot" aria-hidden="true"></span>
+    <input type="search" id="navSearchInput" placeholder="Search jackets, jeans, sneakers…" autocomplete="off"
+           aria-label="Search products" enterkeyhint="search" />
+    <button class="nav-search-close" id="navSearchClose" type="button" aria-label="Clear and close search">×</button>
+    <div class="nav-search-results" id="navSearchResults" aria-label="Search suggestions"></div>
+  </div>
+  <button class="wish-btn" id="wishBtn" type="button"><span class="heart" aria-hidden="true">♥</span><span class="wish-label">Wishlist</span> <span class="bag-count" id="wishCount">0</span></button>
+  <button class="bag-btn" id="bagBtn" type="button" aria-label="Basket"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="bag-label">Basket</span> <span class="bag-count" id="bagCount">0</span></button>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
+  <div class="hero-inner">
+    <div class="hero-head">
+      <div class="hero-kicker"><span>The Men Sale · Up to 50% Off</span></div>
+      <h1 class="hero-type" id="heroType">
+        <span class="line">Timeless Style.</span>
+        <span class="line outline">Crafted in 3D.</span>
+      </h1>
+      <p class="hero-copy"><b>Real products, presented like jewellery.</b> Every jacket, sweater, shirt, trouser and shoe from the men sale — drag to rotate it on its pedestal, flip front to back, zoom into the fabric, then build the full outfit.</p>
+    </div>
+    <figure class="hero-figure">
+      <div class="hero-stage" id="heroStage" tabindex="0" role="img"
+           aria-label="Suede Zipper Jacket on a pedestal. Drag, or use the left and right arrow keys, to rotate between the front and back view.">
+        <div class="hero-flip" id="heroFlip">
+          <div class="hero-face front"><img class="hero-photo" id="heroPhoto" src="assets/suede-zipper-jacket-front.jpg"
+               alt="Model wearing a brown suede zipper bomber jacket" draggable="false" /></div>
+          <div class="hero-face back"><img src="assets/suede-zipper-jacket-back.jpg"
+               alt="Back view of the brown suede zipper jacket" draggable="false" /><span class="hero-back-tag">Back View</span></div>
+        </div>
+        <div class="hero-sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
+        <div class="pedestal" aria-hidden="true"><i></i></div>
+        <div class="hero-hint"><span id="heroSide">Front View</span> · Drag to Rotate</div>
+      </div>
+      <div class="hero-spec" aria-label="Sale details: up to 50 percent off">
+        <span class="seal-top">Up to</span>
+        <span class="big">50%</span>
+        <span class="seal-off">Off</span>
+      </div>
+    </figure>
+    <div class="hero-look">
+      <div class="tag">Outerwear · The Signature Piece</div>
+      <div class="name">Suede Zipper Jacket</div>
+      <div class="fit">Regular Fit | Men</div>
+      <div class="price-line">
+        <span class="was">PKR 16,990</span>
+        <span class="now">PKR 11,890</span>
+        <span class="off">-30%</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-dark" id="heroAdd" type="button"><span>Add to Basket</span></button>
+        <button class="btn btn-ghost" id="heroView" type="button"><span>View in 3D</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- Shop -->
+<section class="chapter bone" id="shop">
+  <div class="chapter-word" aria-hidden="true">Collection</div>
+  <div class="chapter-head reveal">
+    <div class="kicker">The Collection · Men Sale up to 50% Off</div>
+    <h2>The Collection,<br><em>in 3D</em></h2>
+    <p>Search, filter by size, colour and price, sort by discount or rating, save favourites to your wishlist, compare two products side by side — then tap <b>3D View</b> to rotate, flip front to back, check the colour and complete the look.</p>
+  </div>
+  <div class="cat-bar" id="catBar" role="group" aria-label="Product categories"></div>
+
+  <form class="toolbar" id="toolbar" aria-label="Search and filter products">
+    <label class="search-field">Search products
+      <input type="search" id="searchIn" placeholder="Try: jacket, jeans, polo, sneakers…" autocomplete="off" />
+    </label>
+    <label>Size
+      <select id="sizeFilter">
+        <option value="">All sizes</option>
+        <option value="S">S</option><option value="M">M</option><option value="L">L</option>
+        <option value="XL">XL</option><option value="XXL">XXL</option>
+        <option value="W32">Waist 32</option><option value="W34">Waist 34</option><option value="W36">Waist 36</option>
+        <option value="UK8">UK 8 shoes</option><option value="UK9">UK 9 shoes</option><option value="UK10">UK 10 shoes</option>
+      </select>
+    </label>
+    <label>Colour
+      <select id="colorFilter"><option value="">All colours</option></select>
+    </label>
+    <label>Price range
+      <select id="priceFilter">
+        <option value="">All prices</option>
+        <option value="0-3000">Under PKR 3,000</option>
+        <option value="3000-6000">PKR 3,000 – 6,000</option>
+        <option value="6000-10000">PKR 6,000 – 10,000</option>
+        <option value="10000-999999">PKR 10,000+</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sortSel">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="discount">Biggest Discount</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </label>
+    <button class="clear-btn" id="clearFilters" type="button">Clear</button>
+  </form>
+  <div class="cat-count" id="catCount" role="status"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="shop-panels">
+    <div class="panel" id="wishlistPanel">
+      <h3>Your <em>Wishlist</em></h3>
+      <p class="panel-sub">Tap the heart on any product to save it here for later.</p>
+      <div class="mini-row" id="wishlistRow"></div>
+    </div>
+    <div class="panel" id="recentPanel" hidden>
+      <h3>Recently <em>Viewed</em></h3>
+      <p class="panel-sub">Products you opened in the 3D viewer, newest first.</p>
+      <div class="mini-row" id="recentRow"></div>
+    </div>
+    <div class="panel" id="comparePanel" hidden>
+      <h3>Compare <em>Side by Side</em></h3>
+      <p class="panel-sub" id="compareSub">Pick two products with the Compare button to see them side by side.</p>
+      <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Outfit builder -->
+<section class="builder" id="builder">
+  <div class="chapter-word" aria-hidden="true">Builder</div>
+  <div class="builder-wrap">
+    <div class="builder-head">
+      <div>
+        <div class="kicker">Outfit Builder</div>
+        <h2>Compose <em>the Look.</em></h2>
+      </div>
+      <div>
+        <p class="lede">Tap any piece and watch the look rebuild itself on the board — top, bottom, shoes and one accessory, at sale prices, with your size and the full total always in view. Or start from a stylist preset:</p>
+        <div class="presets" id="presets" role="group" aria-label="Stylist presets"></div>
+        <div class="stylist-note" id="stylistNote" role="status"></div>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+      <aside class="builder-preview" aria-label="Your outfit preview and summary">
+        <div class="board" aria-label="Your outfit preview">
+          <div class="board-word" aria-hidden="true"><span>Your</span><span class="outline">Look</span></div>
+          <div class="board-total">
+            <div class="t">Outfit Total</div>
+            <div class="v" id="boardTotal">—</div>
+          </div>
+          <button class="board-add" id="addOutfitBtn2" type="button">+ Add Outfit</button>
+          <img class="b-top" id="boardTop" src="assets/suede-zipper-jacket-front.jpg" alt="Selected top" />
+          <img class="b-bottom" id="boardBottom" src="assets/black-jeans-front.jpg" alt="Selected bottom" />
+          <img class="b-shoes" id="boardShoes" src="assets/boots-front.jpg" alt="Selected shoes" />
+          <img class="b-acc" id="boardAcc" src="assets/watch-front.jpg" alt="Selected accessory" />
+        </div>
+
+        <div class="summary">
+          <div class="sum-head">
+            <h3>Your outfit</h3>
+            <span class="size-rec" id="sizeHint"></span>
+          </div>
+          <div id="sumRows"></div>
+          <div class="shoe-size">
+            <label for="shoeSize">Shoe size (UK)</label>
+            <select id="shoeSize">
+              <option>7</option><option>8</option><option selected>9</option>
+              <option>10</option><option>11</option>
+            </select>
+          </div>
+          <div class="sum-total"><span class="t">Total</span><span class="v" id="sumTotal">—</span></div>
+          <div class="sum-saved" id="sumSaved"></div>
+          <button class="btn btn-red add-outfit" id="addOutfitBtn" type="button"><span>Add Full Outfit to Basket</span></button>
+          <p class="delivery-hint" id="deliveryHint"></p>
+        </div>
+      </aside>
+
+      <div class="builder-panel">
+        <div class="builder-mini">
+          <div><div class="t">Outfit Total</div><div class="v" id="miniTotal">—</div></div>
+          <button id="addOutfitBtn3" type="button">+ Add Outfit</button>
+        </div>
+        <div class="slot">
+          <div class="slot-head"><h3>1 · Top</h3><div class="picked" id="topPicked"></div></div>
+          <div class="thumbs" id="topThumbs"></div>
+        </div>
+        <div class="slot">
+          <div class="slot-head"><h3>2 · Bottom</h3><div class="picked" id="bottomPicked"></div></div>
+          <div class="thumbs" id="bottomThumbs"></div>
+        </div>
+        <div class="slot">
+          <div class="slot-head"><h3>3 · Shoes</h3><div class="picked" id="shoePicked"></div></div>
+          <div class="thumbs" id="shoeThumbs"></div>
+        </div>
+        <div class="slot">
+          <div class="slot-head"><h3>4 · Accessory</h3><div class="picked" id="accPicked"></div></div>
+          <p class="slot-hint">Optional — tap the selected accessory again to remove it.</p>
+          <div class="thumbs" id="accThumbs"></div>
+        </div>
+        <div class="builder-tip">
+          <div>
+            <h3>Not sure about size?</h3>
+            <p id="builderSizeTip">Your recommended size updates live from the Size Finder.</p>
+          </div>
+          <a class="btn btn-dark" href="#size"><span>Open Size Finder</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Size finder -->
+<section class="size-sec" id="size">
+  <div class="chapter-word" aria-hidden="true">Size</div>
+  <div class="size-wrap">
+    <div class="reveal">
+      <div class="kicker">Size Finder</div>
+      <h2>The<br><em>Perfect Fit</em></h2>
+      <p class="lede">A size chart alone does not tell you what fits <em>you</em>. Slide in your height and weight, pick how you like your fit, and get your shirt size and jeans waist instantly.</p>
+      <div class="size-points" aria-label="Your recommended sizes">
+        <div class="size-point"><div class="t">Shirt / Jacket</div><div class="v" id="chipTop">M</div><div class="d">Highlighted with a star in every 3D size guide.</div></div>
+        <div class="size-point"><div class="t">Jeans Waist</div><div class="v" id="chipWaist">32 in</div><div class="d">Used automatically in the outfit builder summary.</div></div>
+        <div class="size-point"><div class="t">Shoe Size</div><div class="v" id="chipShoe">UK 9</div><div class="d">Change it in the builder — it follows you to checkout.</div></div>
+      </div>
+    </div>
+    <div class="size-card">
+      <div class="slider-row">
+        <label for="heightIn">Height <output id="heightOut"></output></label>
+        <input type="range" id="heightIn" min="150" max="198" step="1" value="175" />
+      </div>
+      <div class="slider-row">
+        <label for="weightIn">Weight <output id="weightOut"></output></label>
+        <input type="range" id="weightIn" min="45" max="115" step="1" value="70" />
+      </div>
+      <div class="fits" id="fitBtns" role="group" aria-label="Fit preference">
+        <button type="button" data-fit="-1" aria-pressed="false">Slim Fit</button>
+        <button type="button" data-fit="0" aria-pressed="true">Regular</button>
+        <button type="button" data-fit="1" aria-pressed="false">Loose Fit</button>
+      </div>
+      <div class="size-result">
+        <div class="size-badge" id="sizeBadge">M</div>
+        <p id="sizeText"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Basket -->
+<section class="bag-sec" id="bag">
+  <div class="chapter-word" aria-hidden="true">Basket</div>
+  <div class="bag-wrap">
+    <div class="kicker">Shopping Basket</div>
+    <h2>Your <em>Basket</em></h2>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-foot">
+      <div class="bag-total"><span class="t">Basket Total</span><span class="v" id="bagTotal">PKR 0</span></div>
+      <div class="bag-saved" id="bagSaved"></div>
+      <button class="btn btn-red checkout" id="checkoutBtn" type="button" disabled><span>Checkout</span></button>
+      <div class="notice" id="checkoutNotice" role="status"></div>
+
+      <form class="co-form" id="checkoutForm" novalidate>
+        <h3>Checkout</h3>
+        <span class="demo-tag">Frontend demo — no real payment</span>
+        <div class="co-steps" aria-hidden="true">
+          <span class="co-step done">1 · Details</span>
+          <span class="co-step on">2 · Payment</span>
+          <span class="co-step">3 · Confirmed</span>
+        </div>
+        <h4 class="co-h">Delivery details</h4>
+        <div class="co-grid">
+          <label>Full name<input type="text" id="coName" placeholder="e.g. Muhammad Waqar" autocomplete="name" aria-describedby="err-coName" /><span class="field-err" id="err-coName"></span></label>
+          <label>Phone (WhatsApp)<input type="tel" id="coPhone" placeholder="03XX-XXXXXXX" autocomplete="tel" aria-describedby="err-coPhone" /><span class="field-err" id="err-coPhone"></span></label>
+          <label class="full">Delivery address<input type="text" id="coAddress" placeholder="House, street, area" autocomplete="street-address" aria-describedby="err-coAddress" /><span class="field-err" id="err-coAddress"></span></label>
+          <label>City
+            <select id="coCity"></select>
+          </label>
+          <label>Order note (optional)<input type="text" id="coNote" placeholder="Call before delivery" /></label>
+        </div>
+        <h4 class="co-h">Payment method</h4>
+        <div class="pay-opts" role="radiogroup" aria-label="Payment method">
+          <label class="pay-opt"><input type="radio" name="pay" value="cod" aria-label="Cash on Delivery" checked />
+            <span class="pay-badge" aria-hidden="true">COD</span>
+            <span><b>Cash on Delivery</b><small>Pay in cash when your order arrives at your door.</small></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="card" aria-label="Debit / Credit Card" />
+            <span class="pay-badge" aria-hidden="true">CARD</span>
+            <span><b>Debit / Credit Card</b><small>Visa, Mastercard, UnionPay and Amex accepted in the live store.</small></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="easypaisa" aria-label="EasyPaisa" />
+            <span class="pay-badge" aria-hidden="true">EP</span>
+            <span><b>EasyPaisa</b><small>Approve the payment request in your EasyPaisa app.</small></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="jazzcash" aria-label="JazzCash" />
+            <span class="pay-badge" aria-hidden="true">JC</span>
+            <span><b>JazzCash</b><small>Approve the payment request in your JazzCash app.</small></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="bank" aria-label="Bank Transfer" />
+            <span class="pay-badge" aria-hidden="true">BANK</span>
+            <span><b>Bank Transfer</b><small>Transfer from any Pakistani bank; we verify and dispatch.</small></span></label>
+        </div>
+
+        <div class="pay-panel show" id="payPanel-cod">
+          <h4>Pay at your door</h4>
+          <p>Keep <span class="keep-amt" id="codAmount">PKR 0</span> ready in cash. Our rider collects it when your parcel is delivered — no advance payment needed.</p>
+        </div>
+
+        <div class="pay-panel" id="payPanel-card">
+          <h4>Card details</h4>
+          <p><b>Demo checkout:</b> use a test number like 4242 4242 4242 4242. Never enter a real card here — nothing is charged, sent or stored.</p>
+          <div class="card-preview" aria-hidden="true">
+            <div class="cp-top"><span>Outfitters Pay</span><span class="cp-brand" id="cpBrand">CARD</span></div>
+            <div class="cp-num" id="cpNum">•••• •••• •••• ••••</div>
+            <div class="cp-row"><span>Card holder<b id="cpName">YOUR NAME</b></span>
+              <span>Expires<b id="cpExp">MM/YY</b></span></div>
+          </div>
+          <div class="pay-grid">
+            <label class="full">Card number
+              <input type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" aria-describedby="err-cardNum" />
+              <span class="field-err" id="err-cardNum"></span></label>
+            <label class="full">Name on card
+              <input type="text" id="cardName" autocomplete="off" placeholder="As printed on the card" aria-describedby="err-cardName" />
+              <span class="field-err" id="err-cardName"></span></label>
+            <label>Expiry (MM/YY)
+              <input type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5" aria-describedby="err-cardExp" />
+              <span class="field-err" id="err-cardExp"></span></label>
+            <label>CVV
+              <input type="password" id="cardCvv" inputmode="numeric" autocomplete="off" placeholder="•••" maxlength="4" aria-describedby="err-cardCvv" />
+              <span class="field-err" id="err-cardCvv"></span></label>
+          </div>
+          <div class="secure-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span>Card details are checked only in your browser for this demo and cleared after ordering. Live card payment needs a payment gateway behind this page.</span>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="payPanel-easypaisa">
+          <h4>EasyPaisa</h4>
+          <p>Enter the mobile number linked to your EasyPaisa account. In the live store you would get a payment request in the app to approve with your PIN. Demo only — no request is sent.</p>
+          <div class="pay-grid">
+            <label class="full">EasyPaisa mobile number
+              <input type="tel" id="epPhone" inputmode="tel" autocomplete="off" placeholder="03XX-XXXXXXX" aria-describedby="err-epPhone" />
+              <span class="field-err" id="err-epPhone"></span></label>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="payPanel-jazzcash">
+          <h4>JazzCash</h4>
+          <p>Enter the mobile number linked to your JazzCash account. In the live store you would approve the payment in the JazzCash app or by USSD. Demo only — no request is sent.</p>
+          <div class="pay-grid">
+            <label class="full">JazzCash mobile number
+              <input type="tel" id="jcPhone" inputmode="tel" autocomplete="off" placeholder="03XX-XXXXXXX" aria-describedby="err-jcPhone" />
+              <span class="field-err" id="err-jcPhone"></span></label>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="payPanel-bank">
+          <h4>Bank transfer</h4>
+          <p>In the live store, our bank account details appear here and your order is dispatched once the transfer is verified. Demo only — do not transfer any money.</p>
+          <div class="pay-grid">
+            <label>Your bank
+              <select id="bankName" aria-describedby="err-bankName">
+                <option value="">Select bank</option>
+                <option>Meezan Bank</option><option>HBL</option><option>UBL</option>
+                <option>Allied Bank</option><option>MCB</option><option>Bank Alfalah</option><option>Other bank</option>
+              </select>
+              <span class="field-err" id="err-bankName"></span></label>
+            <label>Account title
+              <input type="text" id="bankTitle" autocomplete="off" placeholder="Name on your account" aria-describedby="err-bankTitle" />
+              <span class="field-err" id="err-bankTitle"></span></label>
+          </div>
+        </div>
+        <div class="co-summary" id="coSummary"></div>
+        <div class="co-error" id="coError" role="alert"></div>
+        <button class="btn btn-red place" id="placeBtn" type="submit"><span class="spinner" aria-hidden="true"></span><span id="placeBtnText">Place Order</span></button>
+      </form>
+      <div class="order-done" id="orderDone" role="status"></div>
+      <div class="track-box" id="trackBox">
+        <h3>Track your order</h3>
+        <p>Enter the order number from your confirmation to see its delivery status. Try the demo number <b>OF-DEMO-1001</b> to preview tracking.</p>
+        <div class="track-row">
+          <input type="text" id="trackIn" placeholder="e.g. OF-DEMO-1001" aria-label="Order number" />
+          <button type="button" id="trackBtn">Track Order</button>
+        </div>
+        <div class="track-result" id="trackResult" role="status"></div>
+      </div>
+
+      <p class="sample-note">Sale prices shown in Pakistani Rupees (PKR), styled on the Outfitters men sale. This is a concept storefront — confirm live prices and stock on the official store before ordering.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Delivery & exchange -->
+<section class="policy" id="delivery">
+  <div class="chapter-word" aria-hidden="true">Delivery</div>
+  <div class="policy-wrap">
+    <div class="kicker reveal">Delivery &amp; Exchange</div>
+    <h2 class="reveal">Delivered with care,<br><em>exchanged with ease</em></h2>
+    <div class="policy-grid">
+      <div class="policy-card reveal">
+        <h3>Delivery by city</h3>
+        <div id="cityTable"></div>
+        <p style="margin-top:12px">Free delivery on orders over PKR 10,000. Cash on Delivery available nationwide.</p>
+      </div>
+      <div class="policy-card reveal">
+        <h3>Exchange policy</h3>
+        <ul>
+          <li>Size exchange within <b>14 days</b> of delivery, tags attached and item unworn.</li>
+          <li>Wrong or damaged item? Free replacement — report within 48 hours with a photo.</li>
+          <li>Sale items exchange for size only, subject to stock.</li>
+          <li>Underwear and fragrances cannot be exchanged for hygiene reasons.</li>
+          <li>Refunds for prepaid orders return to the original payment method in 5–7 working days.</li>
+        </ul>
+      </div>
+      <div class="policy-card reveal">
+        <h3>How ordering works</h3>
+        <ul>
+          <li>Add products to your basket and check out with your name, phone and address.</li>
+          <li>We confirm every order by phone or WhatsApp before dispatch.</li>
+          <li>Track your parcel any time with your order number above.</li>
+          <li>Pay by Cash on Delivery, debit/credit card, EasyPaisa, JazzCash or bank transfer once live payment is connected.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="why" id="why">
+  <div class="why-wrap">
+    <div class="kicker reveal">Why This Storefront</div>
+    <h2 class="reveal">The sale, <em>reimagined in 3D</em></h2>
+    <div class="gaps">
+      <div class="gap reveal">
+        <div class="num">01</div>
+        <h3>3D product view</h3>
+        <p>Drag to rotate every product, flip it front to back for fit and fabric details, and zoom right into the stitching — not just one flat photo.</p>
+      </div>
+      <div class="gap reveal">
+        <div class="num">02</div>
+        <h3>Real sale catalog</h3>
+        <p>Sweaters, sweatshirts, outerwear, shirts, shorts, jeans, trousers, activewear, footwear, underwear and fragrances — with PKR sale prices and discount badges.</p>
+      </div>
+      <div class="gap reveal">
+        <div class="num">03</div>
+        <h3>Complete outfit builder</h3>
+        <p>Top, bottom, shoes and accessory together on one board with a live total — plus Complete the Look inside every 3D view, added to the basket in one tap.</p>
+      </div>
+      <div class="gap reveal">
+        <div class="num">04</div>
+        <h3>Size suggested for you</h3>
+        <p>Height, weight and fit preference turn into a shirt size and jeans waist, highlighted with a star in every product's size guide.</p>
+      </div>
+    </div>
+    <footer class="foot">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="name">Outfitters</span>
+      </a>
+      <div>Concept frontend — search, filters, wishlist, compare, 3D viewer, outfit builder, size finder, basket, demo checkout and order tracking run in your browser.<br>
+      Live orders, real payment (COD, card, EasyPaisa, JazzCash, bank transfer), login and stock need a backend behind this page.</div>
+      <button class="foot-top" type="button" data-back-top aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        <span>Back to Top</span>
+      </button>
+    </footer>
+  </div>
+</section>
+
+<!-- 3D product viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerName">
+  <div class="viewer-wrap">
+    <button class="viewer-close" id="viewerClose" type="button" aria-label="Close 3D view">×</button>
+    <div class="viewer-panel">
+      <div class="viewer-stage" id="viewerStage">
+        <div class="viewer-word" id="viewerWord" aria-hidden="true">3D</div>
+        <div class="viewer-sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
+        <div class="flip" id="flipCard">
+          <div class="face front"><img id="viewerImg" src="assets/suede-zipper-jacket-front.jpg" alt="" /></div>
+          <div class="face back" id="viewerBack"></div>
+        </div>
+        <div class="viewer-hint">Drag to rotate · Flip for back view</div>
+      </div>
+      <div class="viewer-info">
+        <div class="cat" id="viewerCat">Outerwear</div>
+        <h2 id="viewerName">Suede Zipper Jacket</h2>
+        <div class="fit" id="viewerFit">Regular Fit | Men</div>
+        <div class="viewer-meta" id="viewerMeta"></div>
+        <div class="price-line" id="viewerPrice"></div>
+        <p class="desc" id="viewerDesc"></p>
+
+        <div class="v-block" id="variantBlock">
+          <h3 id="variantHeading">Colour: <em id="variantName"></em></h3>
+          <div class="swatches" id="variantSwatches"></div>
+          <p class="variant-note" id="variantNote"></p>
+        </div>
+        <div class="v-block">
+          <h3>Select size</h3>
+          <div class="size-btns" id="viewerSizes"></div>
+          <p class="rec-note" id="recNote"></p>
+          <div id="sizeGuide"></div>
+        </div>
+
+        <div class="viewer-controls">
+          <div class="seg" role="group" aria-label="Front or back view">
+            <button type="button" id="viewFront" aria-pressed="true">Front View</button>
+            <button type="button" id="viewBack" aria-pressed="false">Back View</button>
+          </div>
+          <div class="zoom-row">
+            <label for="zoomRange">Zoom</label>
+            <button class="zoom-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <input type="range" id="zoomRange" min="100" max="220" step="5" value="100" aria-label="Zoom level" />
+            <button class="zoom-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+          </div>
+          <div class="seg" role="group" aria-label="Rotate product">
+            <button type="button" id="rotLeft">⟲ Rotate Left</button>
+            <button type="button" id="rotRight">Rotate Right ⟳</button>
+          </div>
+        </div>
+        <div class="v-block">
+          <h3>Complete <em>the look</em></h3>
+          <div class="look-grid" id="lookGrid"></div>
+          <div class="look-total"><span>Full look total</span><span class="v" id="lookTotal"></span></div>
+          <button class="btn btn-ghost" id="addLookBtn" type="button" style="width:100%"><span>Add Whole Look to Basket</span></button>
+        </div>
+        <div class="v-block">
+          <h3>Customer <em>reviews</em></h3>
+          <div id="viewerReviews"></div>
+        </div>
+        <div class="viewer-actions">
+          <button class="btn btn-red" id="viewerAdd" type="button"><span>Add to Basket</span></button>
+          <button class="btn btn-ghost" id="viewerTry" type="button"><span>Try in Outfit Builder</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" type="button" data-back-top aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  <span>Top</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
