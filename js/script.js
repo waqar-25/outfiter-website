@@ -1555,7 +1555,16 @@ renderCompare();
   var side=document.getElementById('heroSide');
   if(!stage||!flip)return;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var hero=stage.closest?stage.closest('.hero'):null;
+  var pedestal=stage.querySelector('.pedestal');
+  var seal=stage.parentElement?stage.parentElement.querySelector('.hero-spec'):null;
   var rot=0, floatY=0, dragging=false, startX=0, startRot=0;
+  /* Cursor parallax: target vs eased current values. The picture
+     drifts toward the cursor and tilts in 3D; frame/glow/pedestal/
+     seal follow at shallower depths. Zeroed while dragging so the
+     drag-to-rotate stays clean, and on touch / reduced motion. */
+  var tilt={tx:0,ty:0,rx:0,ry:0}, tiltT={tx:0,ty:0,rx:0,ry:0};
   /* Auto-motion state: slow front -> back -> front turn with holds,
      plus a gentle float and sway. Pauses on hover, focus and drag,
      and while the hero is off-screen or the tab is hidden. */
@@ -1573,7 +1582,14 @@ renderCompare();
   }
   function render(animate){
     flip.style.transition=animate&&!reduced?'transform .65s cubic-bezier(.22,.9,.26,1)':'none';
-    flip.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+rot.toFixed(2)+'deg)';
+    flip.style.transform='translate3d('+tilt.tx.toFixed(1)+'px,'+(floatY+tilt.ty).toFixed(1)+'px,0)'
+      +' rotateX('+tilt.rx.toFixed(2)+'deg) rotateY('+(rot+tilt.ry).toFixed(2)+'deg)';
+    stage.style.setProperty('--hero-gx',(tilt.tx*1.5).toFixed(1)+'px');
+    stage.style.setProperty('--hero-gy',(tilt.ty*1.5).toFixed(1)+'px');
+    stage.style.setProperty('--hero-fx',(tilt.tx*0.38).toFixed(1)+'px');
+    stage.style.setProperty('--hero-fy',(tilt.ty*0.38).toFixed(1)+'px');
+    if(pedestal)pedestal.style.transform='translateX(calc(-50% + '+(tilt.tx*0.45).toFixed(1)+'px))';
+    if(seal)seal.style.transform='translate('+(-tilt.tx*0.35).toFixed(1)+'px,'+(-tilt.ty*0.35).toFixed(1)+'px)';
     var norm=((rot%360)+360)%360;
     if(side)side.textContent=(norm>90&&norm<270)?'Back View':'Front View';
   }
@@ -1606,6 +1622,16 @@ renderCompare();
       floatY=Math.sin(floatPhase*0.9)*7;
       render(false);
     }
+    /* Ease the cursor tilt toward its target every frame, even
+       while the auto-turn is paused by hover — that is exactly
+       when the cursor is moving over the picture. */
+    var k=Math.min(1,dt/95), moving=false;
+    ['tx','ty','rx','ry'].forEach(function(key){
+      var d=tiltT[key]-tilt[key];
+      if(Math.abs(d)>0.01){ tilt[key]+=d*k; moving=true; }
+      else if(tilt[key]!==tiltT[key]){ tilt[key]=tiltT[key]; moving=true; }
+    });
+    if(moving&&!active)render(false);
     window.requestAnimationFrame(loop);
   }
   if(auto)window.requestAnimationFrame(loop);
@@ -1614,10 +1640,29 @@ renderCompare();
   }
   stage.addEventListener('pointerenter',function(){ hovering=true; });
   stage.addEventListener('pointerleave',function(){ hovering=false; scheduleResume(700); });
+  /* Cursor move over the hero: picture drifts + tilts toward it.
+     Measured against the picture stage and clamped, so moving
+     anywhere across the hero leans the picture that way. */
+  function resetTilt(){ tiltT.tx=0; tiltT.ty=0; tiltT.rx=0; tiltT.ry=0; }
+  if(finePointer&&!reduced&&hero){
+    hero.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      if(dragging){ resetTilt(); return; }
+      var r=stage.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      var nx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-0.5)*2));
+      var ny=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-0.5)*2));
+      tiltT.tx=nx*16;
+      tiltT.ty=ny*11;
+      tiltT.ry=nx*10;
+      tiltT.rx=-ny*7;
+    },{passive:true});
+    hero.addEventListener('pointerleave',resetTilt);
+  }
   stage.addEventListener('focusin',function(){ focused=true; });
   stage.addEventListener('focusout',function(){ focused=false; scheduleResume(900); });
   stage.addEventListener('pointerdown',function(e){
-    dragging=true; startX=e.clientX; startRot=rot;
+    dragging=true; startX=e.clientX; startRot=rot; resetTilt();
     try{stage.setPointerCapture(e.pointerId);}catch(err){}
   });
   stage.addEventListener('pointermove',function(e){
