@@ -1,6 +1,6 @@
 # Outfiter Website — 3D Outfit Builder
 
-A luxury black-and-gold frontend storefront in the Outfitters style: 36 men's sale products, animated hero product motion, 3D front/back view, search, filters, wishlist, compare, outfit builder, size finder, basket and a demo payment flow. All website text is in English.
+A luxury black-and-emerald and ivory frontend storefront in the Outfitters style: 36 men's sale products, animated hero product motion, 3D front/back view, search, filters, wishlist, compare, outfit builder, size finder, basket and a demo payment flow. All website text is in English.
 
 ## Project Structure
 
